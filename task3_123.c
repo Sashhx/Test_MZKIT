@@ -1,66 +1,66 @@
 #include <stdio.h>
 
+int isPrime(long long number) {
+    if (number < 2) {
+        return 0;
+    }
+
+    for (long long i = 2; i <= number / i; i++) {
+        if (number % i == 0) {
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
 int main(void) {
-    char str[256];
     int choice;
-    int count;
+    long long number;
 
     do {
         printf("\n===== MENU =====\n");
-        printf("1. Enter string and count spaces\n");
+        printf("1. Check whether a number is prime\n");
         printf("2. Exit\n");
         printf("Your choice: ");
 
         if (scanf("%d", &choice) != 1) {
-            printf("Invalid input. Please enter a number.\n");
+            printf("Invalid input. Enter 1 or 2.\n");
             int ch;
             while ((ch = getchar()) != '\n' && ch != EOF) {
-                /* Clear the input line. */
+                /* Clear invalid input. */
             }
-            choice = 0;
             continue;
         }
 
         switch (choice) {
-        case 1: {
-            count = 0;
-            int ch;
+        case 1:
+            printf("Enter an integer: ");
 
-            /* Remove the newline left by scanf. */
-            while ((ch = getchar()) != '\n' && ch != EOF) {
-                /* Clear the input line. */
-            }
-
-            printf("\nEnter a string:\n");
-            if (fgets(str, sizeof(str), stdin) == NULL) {
-                printf("Input error.\n");
+            if (scanf("%lld", &number) != 1) {
+                printf("Invalid number.\n");
+                int ch;
+                while ((ch = getchar()) != '\n' && ch != EOF) {
+                    /* Clear invalid input. */
+                }
                 break;
             }
 
-            printf("Your string: %s", str);
-
-            for (int i = 0; str[i] != '\0'; i++) {
-                if (str[i] == ' ') {
-                    count++;
-                }
-            }
-
-            if (count > 0) {
-                printf("\nThe string contains spaces.\n");
-                printf("Number of spaces: %d\n", count);
+            if (isPrime(number)) {
+                printf("%lld is a prime number.\n", number);
             } else {
-                printf("\nThe string does not contain spaces.\n");
+                printf("%lld is not a prime number.\n", number);
             }
             break;
-        }
 
         case 2:
             printf("Program finished.\n");
             break;
 
         default:
-            printf("Invalid choice!\n");
+            printf("Invalid choice. Select 1 or 2.\n");
         }
+
     } while (choice != 2);
 
     return 0;
